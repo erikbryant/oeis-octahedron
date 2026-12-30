@@ -1,0 +1,19 @@
+# LaTeX temporary files
+*.out
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+
+# Emacs
+*~
+
+# Local files
+.fleet/
+.idea/
+.vscode/
+.DS_Store
+.venv/
+
+# Python
+__pycache__/

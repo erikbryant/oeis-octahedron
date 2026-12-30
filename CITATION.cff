@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper below."
+title: "Closed Walks of a Rolling Octahedron: programs and data"
+type: software
+authors:
+  - family-names: Bryant
+    given-names: Erik
+version: "0.1.0"
+date-released: "2026-12-30"
+license: MIT
+keywords:
+  - integer sequences
+  - lattice walks
+  - rolling octahedron
+  - P-recursive sequences
+preferred-citation:
+  type: unpublished
+  title: "Closed Walks of a Rolling Octahedron Need a Curve of Genus 2"
+  authors:
+    - family-names: Bryant
+      given-names: Erik
+  year: 2026
+  month: 12
+  version: "0.1.0"
+  notes: "Preprint"
+  license: CC-BY-4.0

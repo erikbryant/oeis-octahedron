@@ -1,0 +1,79 @@
+OEIS SUBMISSION: ROLLING OCTAHEDRON
+Paste the text under each heading into the matching field.
+
+
+NAME
+
+Number of ways to roll a regular octahedron 2n times over its edges on the triangular grid so that it returns to its starting cell in its starting orientation.
+
+
+DATA
+
+1, 3, 15, 87, 543, 3543, 23853, 164685, 1162623, 8380275, 61619085, 461805237, 3524420697, 27359857125, 215756247435, 1725837650787, 13981594297407, 114543199799103, 947552661127605, 7904488547795685, 66413466238806873, 561423985675428165, 4770706648028959323
+
+
+OFFSET
+
+0,2
+
+
+COMMENTS
+
+[Write these yourself; OEIS does not allow comments fully written by AI.
+Facts to draw on:
+- Color the grid points with three colors so each triangle has all three. The
+  octahedron is restored exactly when it has rolled away from each color an
+  even number of times.
+- A002893 counts every return to the starting cell, restored or not.
+- A089022 counts only the walks that undo every roll. It agrees with this
+  sequence through n = 5; at n = 6 it has 23823, not 23853.
+- A403386 is the same question for a cube on the square grid.]
+
+
+EXAMPLE
+
+[Write this yourself. Fact to draw on: a(1) = 3, because the only way back in
+two rolls is over any of the three edges and straight back.]
+
+
+PROG
+
+(Python)
+from collections import Counter
+UP   = ((-1, 0, 1), (0, 0, 0), (0, -1, 2))  # left, right, bottom edge
+DOWN = (( 1, 0, 2), (0, 0, 0), (0,  1, 1))  # the same rolls reversed
+def aupto(nmax):
+    # state: triangle (x, y, up?) and parity of rolls away from each color;
+    # grid point (i, j) has color (i + 2*j) mod 3
+    S, out = Counter({(0, 0, True, 0): 1}), []
+    for n in range(nmax + 1):
+        # a walk of 2n rolls = two n-roll walks reaching the same state
+        out.append(sum(c*c for c in S.values()))
+        T = Counter()
+        for (x, y, up, p), c in S.items():
+            for dx, dy, s in (UP if up else DOWN):
+                T[x+dx, y+dy, not up, p ^ (1 << (x + 2*y + s) % 3)] += c
+        S = T
+    return out
+print(aupto(22))
+
+
+CROSSREFS
+
+Cf. A002893, A089022, A403386.
+
+
+KEYWORD
+
+nonn,walk
+
+
+AUTHOR
+
+[Your name and the date, in OEIS's usual signature form]
+
+
+B-FILE
+
+[Upload terms.txt from the repo, renamed to b, then the six digits of the
+A-number, then .txt]
