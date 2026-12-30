@@ -58,6 +58,53 @@ check("A(n) is the sum of C(n,k)^2 C(2k,k), n <= 12",
       A == [honeycomb(n) for n in range(13)])
 T = [(4 * a[n] - honeycomb(n)) // 3 for n in range(N_TERMS + 1)]
 
+# ------------------------------------------------------------ the face on top
+
+# Roll the octahedron itself, without colors. Its corners are 1, 2, 3 and their
+# opposites -1, -2, -3. A position is the set of (grid point, corner) pairs on
+# the ground, and the face on the ground stands for the opposite face on top.
+FACES = [{i, 2 * j, 3 * k} for i in (1, -1) for j in (1, -1) for k in (1, -1)]
+HOME = frozenset({((0, 0), 1), ((1, 0), 2), ((0, 1), 3)})
+
+
+def roll_over_edges(position):
+    """The three positions one roll away."""
+    for lifted in position:
+        (p1, c1), (p2, c2) = kept = position - {lifted}
+        p0, c0 = lifted
+        (c3,) = (corner for face in FACES if {c1, c2} < face
+                 for corner in face - {c1, c2, c0})
+        yield kept | {((p1[0] + p2[0] - p0[0], p1[1] + p2[1] - p0[1]), c3)}
+
+
+def cell_and_face(position):
+    points, corners = zip(*position)
+    return frozenset(points), frozenset(corners)
+
+
+count, one_position, splits = {HOME: 1}, True, True
+for m in range(1, 17):
+    new = {}
+    for position, c in count.items():
+        for position2 in roll_over_edges(position):
+            new[position2] = new.get(position2, 0) + c
+    count = new
+    one_position &= len(set(map(cell_and_face, count))) == len(count)
+    if m % 2 == 0:
+        n, (home_cell, home_face) = m // 2, cell_and_face(HOME)
+        by_face = {}
+        for position, c in count.items():
+            cell, face = cell_and_face(position)
+            if cell == home_cell:
+                by_face[face] = by_face.get(face, 0) + c
+        splits &= by_face.pop(home_face) == a[n]
+        others = [(honeycomb(n) - T[n]) // 4] * 3
+        splits &= sorted(by_face.values()) == (others if n >= 3 else [])
+check("the face on top determines the position on every cell, up to 16 rolls",
+      one_position)
+check("returns with the starting face on top: a(n); with each of three others: "
+      "(A(n) - T(n))/4, n <= 8", splits)
+
 # --------------------------------------------------------- the shortest loops
 
 tree, level = [], {0: 1}
