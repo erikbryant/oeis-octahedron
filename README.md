@@ -24,7 +24,7 @@ $$4\thinspace a(n)=A(n)+3\thinspace T(n)$$
 - $T(n)$ counts the same walks with signs. It comes from a curve of genus 2 that is not built from simpler curves.
 - The generating function of $T(n)$ satisfies a differential equation of order 4. The resulting recurrence gives every $T(n)$ from $T(0)$, $T(1)$ and $T(2)$.
 - About one return in four restores the octahedron, with a relative error of about $\frac{28}{3}(7/9)^n$.
-- The shortest walks that restore the octahedron without undoing all of their rolls have 12 rolls, and there are 30 of them.
+- The shortest walks that restore the octahedron without undoing every roll have 12 rolls, and there are 30 such walks.
 
 ## Files
 

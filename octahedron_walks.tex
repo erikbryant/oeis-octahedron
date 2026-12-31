@@ -44,20 +44,24 @@ where $A(n)$ is the classical number of closed walks on the honeycomb lattice an
 
 \section{Introduction}
 
-Place a regular octahedron with one face on a cell of the triangular grid. A \emph{roll} tips it over one of the three edges on the ground, onto the neighboring cell. A walk of $m$ rolls is a sequence of $m$ such choices, so there are $3^m$ of them. A walk is a \emph{return} if the octahedron ends on the cell where it started. It \emph{restores} the octahedron if, in addition, every face is back where it was. Up and down triangles alternate, so a return has an even number of rolls. Let $a(n)$ be the number of walks of $2n$ rolls that restore the octahedron:
+Place a regular octahedron with one face on a cell of the triangular grid. A \emph{roll} tips it over one of the three edges on the ground, onto the neighboring cell. A walk of $m$ rolls is a sequence of $m$ such choices, so there are $3^m$ walks of $m$ rolls. A walk is \emph{closed}, or a \emph{return}, if the octahedron ends on the cell where it started. A return \emph{restores} the octahedron if every face is back where it was. Up and down triangles alternate, so a return has an even number of rolls. Let $a(n)$ be the number of walks of $2n$ rolls that restore the octahedron:
 \[
 1,\ 3,\ 15,\ 87,\ 543,\ 3543,\ 23853,\ 164685,\ 1162623,\ 8380275,\ \dots
 \]
 
-The same question for a cube on the square grid is studied in~\cite{cube}. There a returned cube has $12$ possible orientations, the equation has three terms, and the hardest term needs a curve of genus $4$. The octahedron turns out to be simpler in each respect: it has $4$ possible orientations, the equation has two terms, and the curve has genus $2$.
+The same question for a cube on the square grid is studied in~\cite{cube}. A returned cube has $12$ possible orientations, the equation for the cube has three terms, and the hardest term needs a curve of genus $4$. The octahedron turns out to be simpler in each respect: a returned octahedron has $4$ possible orientations, the equation has two terms, and the curve has genus $2$.
 
-Section~\ref{sec:equation} reduces rolling to a rule about three colors and proves the equation. Section~\ref{sec:T} studies $T(n)$. Section~\ref{sec:quarter} shows how fast the proportion of returns that restore the octahedron approaches $\frac14$. Section~\ref{sec:loops} finds the shortest walks that restore the octahedron without retracing their steps.
+Section~\ref{sec:equation} reduces rolling to a rule about three colors and proves the equation. Section~\ref{sec:T} studies $T(n)$. Section~\ref{sec:quarter} shows how fast the proportion of returns that restore the octahedron approaches $\frac14$. Section~\ref{sec:loops} finds the shortest walks that restore the octahedron without undoing every roll.
 
 \paragraph{Relation to other work.} Which tiles a rolling polyhedron can reach is studied in~\cite{baes}, shortest rolling paths of the Platonic solids in~\cite{lam}, and rolling-cube puzzles in~\cite{buchin}. We know of no earlier count of the closed walks of an octahedron. That $a(n)$ satisfies some recurrence follows from a theorem of Bishop~\cite{bishop}, because the rolls generate a group with an abelian subgroup of finite index (see the remark after Theorem~\ref{thm:equation}). The theorem does not provide a recurrence.
 
-\section{The equation}\label{sec:equation}
+\section{An equation for \texorpdfstring{$a(n)$}{a(n)}}\label{sec:equation}
 
-\subsection{Three colors}
+This section proves the equation $4\,a(n)=A(n)+3\,T(n)$, starting from a rule about three colors.
+
+\subsection{When is the octahedron restored? A rule with three colors}
+
+This section proves a rule that decides, from the colors of the rolls alone, whether a return restores the octahedron. It also shows that a returned octahedron has $4$ possible orientations.
 
 Color the points of the grid with three colors, $1$, $2$ and $3$, so that the corners of every triangle have three different colors (Figure~\ref{fig:grid}). Two neighboring cells share an edge, whose ends have two of the colors, so the remaining corners of the two cells both have the third color, $k$. We call the roll between these cells a \emph{roll of color $k$}. Each cell has one roll of each color.
 
@@ -79,7 +83,7 @@ Color the points of the grid with three colors, $1$, $2$ and $3$, so that the co
   \newcommand{\dn}[2]{({#1+0.5*#2+1},{0.8660254*#2+0.5773503})}
   \draw[very thick] \up{-1}{0}--\dn{-1}{-1}--\up{0}{-1}--\dn{0}{-1}--\up{1}{-1}--\dn{1}{-1}--\up{1}{0}--\dn{0}{0}--\up{0}{1}--\dn{-1}{1}--\up{-1}{1}--\dn{-1}{0}--cycle;
 \end{tikzpicture}
-\caption{The three-colored grid. The thick closed path is one of the shortest loops that restore the octahedron: $12$ rolls through the shaded cells, around one point of each color (Section~\ref{sec:loops}).}
+\caption{The three-colored grid. The thick closed path is one of the shortest walks that restore the octahedron without undoing every roll: $12$ rolls through the shaded cells, around one point of each color (Section~\ref{sec:loops}).}
 \label{fig:grid}
 \end{figure}
 
@@ -91,23 +95,25 @@ A roll of color $k$ leaves the corners that stand on the other two colors in pla
 \begin{proof}
 Every edge of the octahedron belongs to two faces, and the third corners of these faces are opposite to each other. A roll over an edge keeps the ends of that edge on the ground, which proves the first statement.
 
-So throughout a walk, each opposite pair of corners stays with the color it started on, and which corner of the pair touches the ground changes with each roll of that color. After a return the three corners on the ground stand on the same three points as at the start, up to exchange with their opposites. They are the original ones exactly if each color was rolled an even number of times. The position of the face on the ground determines the position of the octahedron.
+So throughout a walk, each opposite pair of corners stays with the color it started on, and which corner of the pair touches the ground changes with each roll of that color. After a return the three corners on the ground stand on the same three points as at the start, up to exchange with their opposites. These three corners are the original ones exactly if each color was rolled an even number of times. The corners on the ground, and the points on which they stand, determine the orientation of the octahedron.
 \end{proof}
 
-A return has an even number of rolls in total, so the number of colors rolled an odd number of times is $0$ or $2$. This leaves four possibilities: the octahedron is restored, or it has made a half turn about one of the three axes that join opposite corners. All four occur. Circling a grid point once takes six rolls, three of each of the two colors that the point does not have, and gives a half turn.
+A return has an even number of rolls in total, so the number of colors rolled an odd number of times is $0$ or $2$. This leaves four possibilities: the octahedron is restored, or it has made a half turn about one of the three axes that join opposite corners. All four possibilities occur. Circling a grid point once takes six rolls, three of each of the two colors that the point does not have, and gives a half turn.
 
 A cube can return with its starting face on top and still be turned, by a half turn about the vertical axis. The octahedron cannot.
 
 \begin{corollary}\label{cor:top}
-On every cell that a walk from a given starting position can reach, the face on top determines the position of the octahedron. In particular, a return restores the octahedron if and only if its starting face is on top again.
+On every cell that a walk from a given starting cell and orientation can reach, the face on top determines the orientation of the octahedron. In particular, a return restores the octahedron if and only if its starting face is on top again.
 \end{corollary}
 \begin{proof}
-The face on top determines the opposite face, which is on the ground. Its three corners belong to three different opposite pairs, and each pair stays with its own color. So each of the three corners has to stand on the one point of the cell that has the color of its pair.
+The face on top determines the opposite face, which is on the ground. The three corners of the face on the ground belong to three different opposite pairs, and each pair stays with its own color. So each of the three corners has to stand on the one point of the cell that has the color of its pair.
 \end{proof}
 
-\subsection{Signed walks}
+\subsection{Proof of the equation for \texorpdfstring{$a(n)$}{a(n)}, with signed walks}
 
-Let $A(n)$ be the number of returns of $2n$ rolls. The centers of the cells form the honeycomb lattice, so $A(n)$ is its number of closed walks of length $2n$ from a fixed vertex, which is classical~\cite{oeisA}:
+This section defines $A(n)$ and $T(n)$, and proves the equation that connects them to $a(n)$.
+
+Let $A(n)$ be the number of returns of $2n$ rolls. The centers of the cells form the honeycomb lattice, so $A(n)$ is the number of closed walks of length $2n$ on this lattice from a fixed vertex, a classical sequence~\cite{oeisA}:
 \[
 A(n)=\sum_{k=0}^n\binom nk^2\binom{2k}k=1,\ 3,\ 15,\ 93,\ 639,\ 4653,\ \dots
 \]
@@ -133,7 +139,11 @@ The remaining $A(n)-a(n)=\frac34\bigl(A(n)-T(n)\bigr)$ returns end in one of the
 
 \section{The signed count \texorpdfstring{$T(n)$}{T(n)}}\label{sec:T}
 
-\subsection{A cubic equation}
+This section shows that $T(n)$ comes from a curve of genus $2$, proves that the curve is not built from simpler curves, and derives a differential equation and a recurrence.
+
+\subsection{\texorpdfstring{$T(n)$}{T(n)} from the eigenvalues of a \texorpdfstring{$3\times3$}{3x3} matrix}
+
+This section writes $3\,T(n)$ as the average of the trace of the $n$-th power of a $3\times3$ matrix, and finds the characteristic polynomial of the matrix.
 
 Give each roll a weight that records its direction. From an up triangle, let a roll over the left, right or bottom edge have weight $l$, $r$ or $b$; from a down triangle, let the three opposite rolls have weights $l^{-1}$, $r^{-1}$ and $b^{-1}$. A walk is a return exactly if the product of its weights is $1$. Rolls of color $1$ also get a factor $-1$.
 
@@ -141,7 +151,7 @@ Call an up triangle of type $i$ if its left corner has color $i$, and a down tri
 \[
 H=\begin{pmatrix} l&-r&b\\ -b&l&r\\ r&b&-l\end{pmatrix}.
 \]
-Let $l,r,b$ range independently over the unit circle, and let $\E$ denote the average. The weights of the reverse rolls are the entries of $H^*$, and averaging removes every walk that is not a return. The types of the starting cell differ only by a cyclic permutation of the colors, so each of them contributes $T(n)$, and
+Let $l,r,b$ range independently over the unit circle, and let $\E$ denote the average. The weights of the reverse rolls are the entries of $H^*$, and averaging removes every walk that is not a return. The types of the starting cell differ only by a cyclic permutation of the colors, so each type contributes $T(n)$, and
 \begin{equation}\label{eq:trace}
 3\,T(n)=\E\bigl[\tr\,(HH^*)^n\bigr].
 \end{equation}
@@ -156,9 +166,11 @@ p(\lambda)=\lambda(\lambda-4)^2-\bigl|\,e-(\lambda-1)\bigr|^2 .
 Expand the determinant.
 \end{proof}
 
-Here $\lambda$ is real; in general we write $\eb=X^{-1}+Y^{-1}+Z^{-1}$ and $|e-(\lambda-1)|^2$ stands for $(e-\lambda+1)(\eb-\lambda+1)$. As $l,r,b$ range over the unit circle, $(X,Y)$ is uniformly distributed over the torus $|X|=|Y|=1$. So $T(n)$ depends only on the cubic \eqref{eq:p} and the distribution of $e$.
+In \eqref{eq:p}, $\lambda$ is real; in general we write $\eb=X^{-1}+Y^{-1}+Z^{-1}$ and $|e-(\lambda-1)|^2$ stands for $(e-\lambda+1)(\eb-\lambda+1)$. As $l,r,b$ range over the unit circle, $(X,Y)$ is uniformly distributed over the torus $|X|=|Y|=1$. So $T(n)$ depends only on the cubic \eqref{eq:p} and the distribution of $e$.
 
-\subsection{Reduction to a curve}
+\subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)}}
+
+This section writes the generating function of $T(n)$ as an integral on a curve of genus $2$.
 
 Let $s=e+\eb$. Multiplying out \eqref{eq:p} gives
 \[
@@ -187,22 +199,22 @@ where $\sqrt F$ is the branch that is close to $\lambda^3s$ on the circle.
 \begin{proof}
 Write $m=\lambda-1$, $R=\lambda(\lambda-4)^2$, $q=e-m$ and $\qb=\eb-m$, so that $p=R-q\,\qb$ and $s=2m+q+\qb$.
 
-\emph{A double integral.} By \eqref{eq:trace} the left side is $\E\bigl[\sum_i\lambda/(\lambda-\lambda_i)\bigr]$, with $\lambda_i$ the eigenvalues of $HH^*$. This is
+\emph{A double integral.} By \eqref{eq:trace} the left side is $\E\bigl[\sum_i\lambda/(\lambda-\lambda_i)\bigr]$, with $\lambda_i$ the eigenvalues of $HH^*$. This average is
 \[
 \E\Bigl[\frac{\lambda\,p_\lambda}{p}\Bigr]=\frac1{(2\pi i)^2}\oint_{|X|=1}\oint_{|Y|=1}\frac{\lambda\,p_\lambda}{p}\,\frac{dY}Y\,\frac{dX}X .
 \]
 
-\emph{The inner integral.} Fix $X$. The polynomial $Y^2p$ has degree $4$ in $Y$. On the torus $p$ is real and, for large $\lambda$, positive, so the roots come in pairs $Y$, $1/\overline Y$, and two of them lie in $|Y|<1$. For large $\lambda$ these are close to $\pm\lambda^{-3/2}X^{-1/2}$: with $Y=\lambda^{-3/2}t$ and $t$ bounded away from $0$ and $\infty$, we have $e=\lambda^{3/2}/(Xt)+O(1)$ and $\eb=\lambda^{3/2}/t+O(1)$, hence $\lambda^{-3}p\to1-1/(Xt^2)$. The integrand has no pole at $Y=0$, since $p$ has a pole of order $2$ there and $p_\lambda$ one of order $1$. So the inner integral is the sum of $\lambda p_\lambda/(Yp_Y)$ over the two roots.
+\emph{The inner integral.} Fix $X$. The polynomial $Y^2p$ has degree $4$ in $Y$. On the torus $p$ is real and, for large $\lambda$, positive, so the roots come in pairs $Y$, $1/\overline Y$, and two of them lie in $|Y|<1$. For large $\lambda$ these two roots are close to $\pm\lambda^{-3/2}X^{-1/2}$: with $Y=\lambda^{-3/2}t$ and $t$ bounded away from $0$ and $\infty$, we have $e=\lambda^{3/2}/(Xt)+O(1)$ and $\eb=\lambda^{3/2}/t+O(1)$, hence $\lambda^{-3}p\to1-1/(Xt^2)$. The integrand has no pole at $Y=0$, since at $Y=0$ the pole of $p$ has order $2$ and the pole of $p_\lambda$ has order $1$. So the inner integral is the sum of $\lambda p_\lambda/(Yp_Y)$ over the two roots.
 
 \emph{Passing to $q$.} Let $w=(X-Y)(X-Z)(Y-Z)$. Since $XYZ=1$, the discriminant formula for a cubic gives
 \begin{equation}\label{eq:w}
 w^2=(e\,\eb)^2-4e^3-4\eb^3+18\,e\,\eb-27=:\Delta .
 \end{equation}
-A direct computation gives $de\wedge d\eb=w\,\frac{dX}X\wedge\frac{dY}Y$. Along the curve $p=0$ this implies
+A direct computation gives $de\wedge d\eb=w\,\frac{dX}X\wedge\frac{dY}Y$. Along the curve $p=0$ this identity implies
 \[
 \frac1{Yp_Y}\frac{dX}X=\frac{ds}{w\,(\qb-q)}=-\frac1w\,\frac{dq}q ,
 \]
-where the last step uses $\qb=R/q$, so $ds=(q-\qb)\,dq/q$. On the two roots, $q=\lambda^{3/2}/(Xt)\,(1+o(1))$ with $Xt^2\to1$. So $\lambda^{-3/2}q$ is close to $\pm X^{-1/2}$, and as $X$ runs once around the unit circle, the two roots together make $q$ run once, clockwise, around a curve close to the circle $|q|=\lambda^{3/2}$. On it, $Z=1/(XY)$ is much larger than $X$ and $Y$, so $w$ is close to $XZ^2=1/(XY^2)$, which is close to $\lambda^3$. Therefore
+where the last step uses $\qb=R/q$, so $ds=(q-\qb)\,dq/q$. On the two roots, $q=\lambda^{3/2}/(Xt)\,(1+o(1))$ with $Xt^2\to1$. So $\lambda^{-3/2}q$ is close to $\pm X^{-1/2}$, and as $X$ runs once around the unit circle, the two roots together make $q$ run once, clockwise, around a curve close to the circle $|q|=\lambda^{3/2}$. At the two roots, $Z=1/(XY)$ is much larger than $X$ and $Y$, so $w$ is close to $XZ^2=1/(XY^2)$, which is close to $\lambda^3$. Therefore
 \begin{equation}\label{eq:q}
 3\sum_{n\ge0}\frac{T(n)}{\lambda^n}=\frac1{2\pi i}\oint\frac{\lambda\,p_\lambda}{\sqrt\Delta}\,\frac{dq}q ,
 \end{equation}
@@ -212,31 +224,33 @@ where $q$ runs once counterclockwise and $\sqrt\Delta$ is close to $\lambda^3$.
 \[
 \frac{dq}q=\frac{ds}{q-\qb},\qquad (q-\qb)^2=(s-2m)^2-4R .
 \]
-The image of the circle is close to $|s|=\kappa\lambda^2$. It may be replaced by this circle, because $\Delta$ and $(s-2m)^2-4R$ have no zeros nearby. Finally, substituting $e^3+\eb^3=s^3-3s\,e\,\eb$ and $e\,\eb=R-m^2+ms$ shows that $\Delta\cdot\bigl((s-2m)^2-4R\bigr)=F(s,\lambda)$.
+The image of the circle is close to $|s|=\kappa\lambda^2$. The image may be replaced by the circle $|s|=\kappa\lambda^2$, because $\Delta$ and $(s-2m)^2-4R$ have no zeros nearby. Finally, substituting $e^3+\eb^3=s^3-3s\,e\,\eb$ and $e\,\eb=R-m^2+ms$ shows that $\Delta\cdot\bigl((s-2m)^2-4R\bigr)=F(s,\lambda)$.
 \end{proof}
 
-The curve has a geometric meaning. The curve $p=0$ in the $(X,Y)$-torus is preserved by the permutations of $X,Y,Z$ and by the inversion $(X,Y,Z)\mapsto(X^{-1},Y^{-1},Z^{-1})$, which are symmetries of the signed walk. The function $s$ is invariant under all $12$ of them. The function $v=w\,(\qb-q)$ changes sign under exchanges of two variables, but not under inversion, which changes the sign of both factors. So $v^2=F$ is the quotient of $p=0$ by the $6$ symmetries that fix $v$.
+The curve has a geometric meaning. The curve $p=0$ in the $(X,Y)$-torus is preserved by the permutations of $X,Y,Z$ and by the inversion $(X,Y,Z)\mapsto(X^{-1},Y^{-1},Z^{-1})$, which are symmetries of the signed walk. The function $s$ is invariant under all $12$ of these symmetries. The function $v=w\,(\qb-q)$ changes sign under exchanges of two variables, but not under inversion, which changes the sign of both factors. So $v^2=F$ is the quotient of $p=0$ by the $6$ symmetries that fix $v$.
 
-\subsection{The curve is not built from simpler ones}
+\subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)} is not built from simpler curves}
 
-A curve of genus $2$ can sometimes be taken apart into two elliptic curves, and then its integrals reduce to elliptic integrals. That does not happen here.
+A curve of genus $2$ can sometimes be taken apart into two elliptic curves, and then its integrals reduce to elliptic integrals. This section proves that the curve behind $T(n)$ cannot be taken apart in this way.
 
 \begin{theorem}\label{thm:simple}
 The Jacobian of the curve $v^2=F(s,\lambda)$ over $\Q(\lambda)$ is geometrically simple: over an algebraic closure it is not isogenous to a product of elliptic curves. In particular, the curve does not cover any curve of genus $1$.
 \end{theorem}
 \begin{proof}
-At $\lambda=6$ modulo $13$ the polynomial $F$ keeps its degree and has no repeated root, so the curve has good reduction there. If the Jacobian were isogenous to a product over an algebraic closure of $\Q(\lambda)$, its ring of endomorphisms would have zero divisors. This ring embeds in the ring of endomorphisms of the reduction over an algebraic closure of $\mathbb F_{13}$. So it is enough to show that the reduction $J$ is simple there.
+At $\lambda=6$ modulo $13$ the polynomial $F$ keeps its degree and has no repeated root, so the curve has good reduction there. If the Jacobian were isogenous to a product over an algebraic closure of $\Q(\lambda)$, its ring of endomorphisms would have zero divisors. This ring embeds in the ring of endomorphisms of the reduction over an algebraic closure of $\mathbb F_{13}$. So it is enough to show that the reduction $J$ is simple over an algebraic closure of $\mathbb F_{13}$.
 
 The reduced curve has $12$ points over $\mathbb F_{13}$ and $194$ over $\mathbb F_{169}$. Hence the characteristic polynomial of Frobenius on $J$ is
 \[
 f(t)=t^4-2t^3+14t^2-26t+169,
 \]
-which is irreducible over $\Q$. Let $\alpha_1,\dots,\alpha_4$ be its roots. Over $\mathbb F_{13^k}$ the roots are $\alpha_i^k$. If these are distinct for every $k$, then they are the four conjugates of $\alpha_1^k$, their polynomial is irreducible, and $J$ is simple over $\mathbb F_{13^k}$ by Tate's theorem~\cite{tate}.
+which is irreducible over $\Q$. Let $\alpha_1,\dots,\alpha_4$ be its roots. Over $\mathbb F_{13^k}$ the roots are $\alpha_i^k$. If these four numbers are distinct for every $k$, then they are the four conjugates of $\alpha_1^k$, their polynomial is irreducible, and $J$ is simple over $\mathbb F_{13^k}$ by Tate's theorem~\cite{tate}.
 
 Suppose $\alpha_i^k=\alpha_j^k$ for some $k$ and $i\ne j$. Then $\alpha_i/\alpha_j$ is a root of unity, of order $h$ say, in the splitting field of $f$. The roots of $f$ come in two pairs with product $13$, which Galois automorphisms respect, so this field has degree at most $8$. Hence $\varphi(h)\le8$, so $h\le30$, and $\alpha_i^h=\alpha_j^h$. But an exact computation shows that the numbers $\alpha_1^h,\dots,\alpha_4^h$ are distinct for each $h\le30$.
 \end{proof}
 
-\subsection{A differential equation and a recurrence}
+\subsection{A differential equation and a recurrence for \texorpdfstring{$T(n)$}{T(n)}}
+
+This section proves a linear differential equation of order $4$ for the generating function of $T(n)$, and turns the equation into a recurrence that determines every $T(n)$ from $T(0)$, $T(1)$ and $T(2)$.
 
 \begin{theorem}\label{thm:ode}
 Let $\vartheta=\lambda\,d/d\lambda$. There are explicit polynomials $C_0,\dots,C_4\in\Z[\lambda]$ of degree at most $20$, with coefficients of at most $14$ digits (file \texttt{ode\_T.txt}), such that
@@ -251,14 +265,14 @@ Work with the forms $B\,ds/v$, where $B\in\Q(\lambda)[s]$ and $v^2=F$, and write
 \]
 and since $F$ is squarefree we can write $-\frac12BF_\lambda=\alpha F+\beta F'$ with $\alpha,\beta\in\Q(\lambda)[s]$, where $\beta F'/v^3=2\beta'/v-2(\beta/v)'$. So $\vartheta$ acts on a space of dimension $4$, and the five elements $\vartheta^i(\lambda p_\lambda)$, $0\le i\le4$, are linearly dependent over $\Q(\lambda)$. Solving for the relation is an exact computation and gives the $C_i$.
 
-The circle in Theorem~\ref{thm:integral} can be held fixed while $\lambda$ varies in a small interval. The integral of a derivative with respect to $s$ around it is $0$, since $\sqrt F$ is single-valued there. So the relation holds for the integral, for all large $\lambda$.
+The circle in Theorem~\ref{thm:integral} can be held fixed while $\lambda$ varies in a small interval. The integral of a derivative with respect to $s$ around the circle is $0$, since $\sqrt F$ is single-valued on the circle. So the relation holds for the integral, for all large $\lambda$.
 \end{proof}
 
 The order $4$ has a geometric explanation: $p_\lambda$ has degree $1$ in $s$, so $p_\lambda\,ds/v$ is a holomorphic differential on the curve, and the first cohomology of a curve of genus $2$ has dimension $4$. The leading coefficient $C_4$ is
 \[
 (\lambda-7)(\lambda-4)^2(\lambda-1)^2(7\lambda-1)(\lambda^2-9\lambda+16)
 \]
-times a polynomial of degree $12$. Its root $\lambda=7$ is the growth rate of $T(n)$ found in Section~\ref{sec:quarter}.
+times a polynomial of degree $12$. The root $\lambda=7$ of $C_4$ is the growth rate of $T(n)$ found in Section~\ref{sec:quarter}.
 
 \begin{theorem}\label{thm:recurrence}
 Let $c_{i,k}$ be the coefficient of $\lambda^k$ in $C_i$, and put $T(n)=0$ for $n<0$. Then for all $n$
@@ -271,11 +285,11 @@ The coefficient of $T(n)$ is $3087\,n^2(n-1)(n-2)$, so $T(0)$, $T(1)$ and $T(2)$
 Since $\vartheta\lambda^{-n}=-n\lambda^{-n}$, the left side is the coefficient of $\lambda^{20-n}$ in Theorem~\ref{thm:ode}. The coefficient of $T(n)$ is read off from $C_0,\dots,C_4$.
 \end{proof}
 
-With Theorem~\ref{thm:equation} this gives $a(n)$ as well.
+With Theorem~\ref{thm:equation} the recurrence gives $a(n)$ as well.
 
-\section{One return in four}\label{sec:quarter}
+\section{About one return in four restores the octahedron}\label{sec:quarter}
 
-After many rolls the four possible orientations of a returned octahedron become equally likely. The equation shows this, because $A(n)$ and $T(n)$ grow at different rates.
+After many rolls the four possible orientations of a returned octahedron become equally likely. This section proves that the proportion of returns that restore the octahedron approaches $\frac14$, and finds the size of the error, using the fact that $A(n)$ and $T(n)$ grow at different rates. It also shows that the generating function of $a(n)$ is not algebraic.
 
 \begin{proposition}\label{prop:growth}
 For all $n$ we have $0\le T(n)\le7^n$, so at least a quarter of all returns restore the octahedron. As $n\to\infty$,
@@ -288,13 +302,13 @@ a(n)\sim\frac{3\sqrt3}{16\pi}\cdot\frac{9^n}n .
 \begin{proof}
 \emph{The eigenvalues.} The eigenvalues of $HH^*$ are not negative, so $T(n)\ge0$ by \eqref{eq:trace}. We show that they are at most $7$. Let $\omega=e^{2\pi i/3}$. For $|X|=|Y|=|Z|=1$ with $XYZ=1$, the point $e=X+Y+Z$ lies in the triangle with corners $3$, $3\omega$ and $3\bar\omega$. Indeed, for real $\alpha,\beta$ we have $\cos\alpha+\cos\beta+\cos(\alpha+\beta)\ge-\frac32$, so $e$ is on the correct side of the line $\operatorname{Re}e=-\frac32$. Multiplying $X,Y,Z$ by $\omega$ gives the same for the other two sides.
 
-For fixed real $\lambda$, $|e-(\lambda-1)|^2$ is a strictly convex function of $e$, so on the triangle it is largest at a corner and only there. It equals $(\lambda-4)^2$ at $e=3$ and $\lambda^2+\lambda+7$ at $e=3\omega$ and $3\bar\omega$. For $\lambda\ge7$ the second value is larger, so
+For fixed real $\lambda$, $|e-(\lambda-1)|^2$ is a strictly convex function of $e$, so on the triangle it is largest at a corner and only there. This function equals $(\lambda-4)^2$ at $e=3$ and $\lambda^2+\lambda+7$ at $e=3\omega$ and $3\bar\omega$. For $\lambda\ge7$ the second value is larger, so
 \[
 p(\lambda)\ge\lambda(\lambda-4)^2-(\lambda^2+\lambda+7)=(\lambda-1)^2(\lambda-7)\ge0 .
 \]
 Hence no eigenvalue exceeds $7$, and by \eqref{eq:trace} $T(n)\le7^n$. The value $7$ occurs only for $e=3\omega$ or $3\bar\omega$, that is, only at the two points $X=Y=Z=\omega$ and $X=Y=Z=\bar\omega$ of the torus. There $p=(\lambda-1)^2(\lambda-7)$, so only one of the three eigenvalues is $7$.
 
-\emph{The growth of $T(n)$.} Near the first point write $X=\omega e^{i\alpha}$, $Y=\omega e^{i\beta}$, $Z=\omega e^{-i(\alpha+\beta)}$, and let $S=\alpha^2+\beta^2+(\alpha+\beta)^2$. Then $e=3\omega-\frac12\omega S+\cdots$, and at $\lambda=7$
+\emph{The growth of $T(n)$.} Near the point $X=Y=Z=\omega$ write $X=\omega e^{i\alpha}$, $Y=\omega e^{i\beta}$, $Z=\omega e^{-i(\alpha+\beta)}$, and let $S=\alpha^2+\beta^2+(\alpha+\beta)^2$. Then $e=3\omega-\frac12\omega S+\cdots$, and at $\lambda=7$
 \[
 |e-6|^2=63-\operatorname{Re}\bigl((3\omega-6)\,\bar\omega\bigr)S+\cdots=63-6S+\cdots .
 \]
@@ -311,7 +325,7 @@ So the proportion of returns that restore the octahedron is
 \[
 \frac{a(n)}{A(n)}=\frac14\Bigl(1+\frac{3\,T(n)}{A(n)}\Bigr),\qquad \frac{3\,T(n)}{A(n)}\sim\frac{28}3\Bigl(\frac79\Bigr)^n .
 \]
-It is $0.6782$ after $12$ rolls, $0.4380$ after $20$, $0.2675$ after $40$ and $0.250009$ after $100$.
+The proportion is $0.6782$ after $12$ rolls, $0.4380$ after $20$, $0.2675$ after $40$ and $0.250009$ after $100$.
 
 \begin{corollary}
 The generating function $\sum_na(n)x^n$ is not algebraic: it satisfies no polynomial equation with coefficients that are polynomials in $x$.
@@ -320,29 +334,31 @@ The generating function $\sum_na(n)x^n$ is not algebraic: it satisfies no polyno
 If the coefficients of an algebraic function satisfy $f_n\sim C\rho^nn^\sigma$ with $C\ne0$, then $\sigma$ is not a negative integer (Flajolet~\cite{flajolet}). Here $\sigma=-1$.
 \end{proof}
 
-\section{The shortest loops}\label{sec:loops}
+\section{The shortest walks that restore the octahedron without undoing every roll}\label{sec:loops}
 
-One way to restore the octahedron is to undo every roll. The number of returns of $2n$ rolls in which everything cancels in this way is the number of closed walks of length $2n$ on the infinite tree in which every vertex has three neighbors~\cite{oeistree}:
+This section proves that the shortest walks that restore the octahedron without undoing every roll have $12$ rolls, and describes all $30$ of these walks.
+
+One way to restore the octahedron is to undo every roll: if a roll and its reverse are deleted whenever they follow each other, nothing is left. The number of such returns of $2n$ rolls is the number of closed walks of length $2n$ on the infinite tree in which every vertex has three neighbors~\cite{oeistree}:
 \[
 1,\ 3,\ 15,\ 87,\ 543,\ 3543,\ 23823,\ 163719,\ \dots
 \]
-Its first six terms are those of $a(n)$. At $n=6$ there are $23853-23823=30$ further walks.
+The first six terms of this sequence are those of $a(n)$. At $n=6$ there are $23853-23823=30$ further walks.
 
 \begin{proposition}\label{prop:loops}
-The shortest walks that restore the octahedron without undoing all of their rolls have $12$ rolls, and there are $30$ of them. In $24$ of them the octahedron visits $12$ different cells, circling one point of each color once. In the other $6$ it circles a single point twice.
+The shortest walks that restore the octahedron without undoing every roll have $12$ rolls, and there are $30$ such walks. In $24$ of the walks the octahedron visits $12$ different cells, circling one point of each color once. In the other $6$ the octahedron circles a single point twice.
 \end{proposition}
 \begin{proof}
 The numbers $a(n)$ and the tree counts for $n\le6$ are exact finite counts, and so is the division into $24$ and $6$, all done by computer (\texttt{verify.py}). It remains to identify the $24$.
 
-Take any cell $c$. The other cells that share a point with $c$ are $12$ in number, and they form a closed ring around the three corners of $c$. Going once around a single point takes three rolls of each of the two colors that the point does not have, so it turns two of the three signs $\varepsilon_k$ into $-1$. The ring can be contracted across its three points one at a time, each of which changes the signs in this way; since the points have three different colors, every sign changes twice. So the ring restores the octahedron. The starting cell lies on the ring of $c$ exactly if $c$ is one of the $12$ other cells that share a point with it. Each ring can be followed in two directions, which gives $2\cdot12=24$ walks, and hence all of them.
+Take any cell $c$. The other cells that share a point with $c$ are $12$ in number, and they form a closed ring around the three corners of $c$. Going once around a single point takes three rolls of each of the two colors that the point does not have, so it turns two of the three signs $\varepsilon_k$ into $-1$. The ring can be contracted across its three points one at a time, each of which changes the signs in this way; since the points have three different colors, every sign changes twice. So the ring restores the octahedron. The starting cell lies on the ring of $c$ exactly if $c$ is one of the $12$ other cells that share a point with it. Each ring can be followed in two directions, which gives $2\cdot12=24$ walks. These $24$ walks are therefore all the walks that visit $12$ different cells.
 
-The other $6$ circle one of the three corners of the starting cell twice, in one of two directions. A single circuit is a half turn, and two of them cancel.
+The other $6$ walks circle one of the three corners of the starting cell twice, in one of two directions. A single circuit is a half turn, and two equal half turns cancel.
 \end{proof}
 
-\section{Open questions}
+\section{Open questions about \texorpdfstring{$T(n)$}{T(n)}}
 
 \begin{enumerate}
-\item Is there a differential equation for $\sum_nT(n)\lambda^{-n}$ of order less than $4$, and what is the smallest order of a recurrence for $T(n)$? Fitting computed terms suggests that recurrences of order $10$ exist, with coefficients of degree $8$ in $n$.
+\item Is there a differential equation for $\sum_nT(n)\lambda^{-n}$ of order less than $4$, and what is the smallest order of a linear recurrence with polynomial coefficients for $T(n)$? Fitting computed terms suggests that recurrences of order $10$ exist, with coefficients of degree $8$ in $n$.
 \item Is there an explicit formula for $T(n)$ as a single or double sum of products of binomial coefficients?
 \end{enumerate}
 
