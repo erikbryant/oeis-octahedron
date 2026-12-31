@@ -1,6 +1,6 @@
 # Closed Walks of a Rolling Octahedron Need a Curve of Genus 2
 
-Erik Bryant · Draft, December 30, 2026 · **[Read the paper (PDF)](octahedron_walks.pdf)**
+Erik Bryant · Draft, first posted December 30, 2026 · **[Read the paper (PDF)](octahedron_walks.pdf)**
 
 Put a regular octahedron on one cell of an endless triangular grid and roll it over its edges, 2n times. How many ways are there to end on the starting cell with the octahedron exactly the way it began?
 

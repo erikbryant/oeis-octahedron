@@ -25,17 +25,17 @@
 
 \title{Closed Walks of a Rolling Octahedron\\ Need a Curve of Genus 2}
 \author{Erik Bryant}
-\date{Draft, December 30, 2026}
+\date{First posted December 30, 2026\\ This version: December 31, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Roll a regular octahedron over its edges on the infinite triangular grid, $2n$ times. In how many ways, $a(n)$, does it end on its starting cell exactly as it began? We prove
+Roll a regular octahedron over its edges on the infinite triangular grid, $2n$ times. In how many ways, $a(n)$, does it end on its starting cell exactly as it began? We prove the restoration equation
 \[
 4\,a(n)=A(n)+3\,T(n),
 \]
-where $A(n)$ is the classical number of closed walks on the honeycomb lattice and $T(n)$ counts the same walks with signs. The sequence $T(n)$ comes from a curve of genus $2$ that is not built from simpler curves. From the curve we derive a differential equation of order $4$ and a recurrence that produces every $T(n)$ from $T(0)$, $T(1)$ and $T(2)$. The equation also shows that about one return in four restores the octahedron, with a relative error of about $\frac{28}3\,(7/9)^n$.
+where $A(n)$ is the classical number of closed walks on the honeycomb lattice and $T(n)$ counts the same walks with signs. The sequence $T(n)$ comes from a curve of genus $2$ that is not built from simpler curves. From the curve we derive a differential equation of order $4$ and a recurrence that produces every $T(n)$ from $T(0)$, $T(1)$ and $T(2)$. The restoration equation also shows that about one return in four restores the octahedron, with a relative error of about $\frac{28}3\,(7/9)^n$.
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A15; Secondary 05A16, 11B37, 14H40, 60G50.
@@ -49,15 +49,15 @@ Place a regular octahedron with one face on a cell of the triangular grid. A \em
 1,\ 3,\ 15,\ 87,\ 543,\ 3543,\ 23853,\ 164685,\ 1162623,\ 8380275,\ \dots
 \]
 
-The same question for a cube on the square grid is studied in~\cite{cube}. A returned cube has $12$ possible orientations, the equation for the cube has three terms, and the hardest term needs a curve of genus $4$. The octahedron turns out to be simpler in each respect: a returned octahedron has $4$ possible orientations, the equation has two terms, and the curve has genus $2$.
+The same question for a cube on the square grid is studied in~\cite{cube}. A returned cube has $12$ possible orientations. The number of walks that restore the cube is given by an equation with three terms, the \emph{restoration equation}, and the hardest of the three terms needs a curve of genus $4$. The octahedron turns out to be simpler in each respect: a returned octahedron has $4$ possible orientations, its restoration equation has two terms, and the curve has genus $2$.
 
-Section~\ref{sec:equation} reduces rolling to a rule about three colors and proves the equation. Section~\ref{sec:T} studies $T(n)$. Section~\ref{sec:quarter} shows how fast the proportion of returns that restore the octahedron approaches $\frac14$. Section~\ref{sec:loops} finds the shortest walks that restore the octahedron without undoing every roll.
+Section~\ref{sec:equation} reduces rolling to a rule about three colors and proves the restoration equation $4\,a(n)=A(n)+3\,T(n)$. Section~\ref{sec:T} studies $T(n)$. Section~\ref{sec:quarter} shows how fast the proportion of returns that restore the octahedron approaches $\frac14$, and that the generating function of $a(n)$ is not algebraic. Section~\ref{sec:loops} finds the shortest walks that restore the octahedron without undoing every roll.
 
 \paragraph{Relation to other work.} Which tiles a rolling polyhedron can reach is studied in~\cite{baes}, shortest rolling paths of the Platonic solids in~\cite{lam}, and rolling-cube puzzles in~\cite{buchin}. We know of no earlier count of the closed walks of an octahedron. That $a(n)$ satisfies some recurrence follows from a theorem of Bishop~\cite{bishop}, because the rolls generate a group with an abelian subgroup of finite index (see the remark after Theorem~\ref{thm:equation}). The theorem does not provide a recurrence.
 
-\section{An equation for \texorpdfstring{$a(n)$}{a(n)}}\label{sec:equation}
+\section{The restoration equation}\label{sec:equation}
 
-This section proves the equation $4\,a(n)=A(n)+3\,T(n)$, starting from a rule about three colors.
+This section proves the restoration equation $4\,a(n)=A(n)+3\,T(n)$, starting from a rule about three colors.
 
 \subsection{When is the octahedron restored? A rule with three colors}
 
@@ -109,9 +109,9 @@ On every cell that a walk from a given starting cell and orientation can reach, 
 The face on top determines the opposite face, which is on the ground. The three corners of the face on the ground belong to three different opposite pairs, and each pair stays with its own color. So each of the three corners has to stand on the one point of the cell that has the color of its pair.
 \end{proof}
 
-\subsection{Proof of the equation for \texorpdfstring{$a(n)$}{a(n)}, with signed walks}
+\subsection{Proof of the restoration equation, with signed walks}
 
-This section defines $A(n)$ and $T(n)$, and proves the equation that connects them to $a(n)$.
+This section defines $A(n)$ and $T(n)$, and proves the restoration equation, which connects them to $a(n)$.
 
 Let $A(n)$ be the number of returns of $2n$ rolls. The centers of the cells form the honeycomb lattice, so $A(n)$ is the number of closed walks of length $2n$ on this lattice from a fixed vertex, a classical sequence~\cite{oeisA}:
 \[
@@ -123,7 +123,7 @@ T(n)=1,\ 3,\ 15,\ 85,\ 511,\ 3173,\ 20081,\ 128635,\ 830911,\ \dots
 \]
 A turn of the grid by $120^\circ$ about the center of the starting cell permutes the colors cyclically, so color $2$ or $3$ would give the same numbers.
 
-\begin{theorem}\label{thm:equation}
+\begin{theorem}[Restoration equation]\label{thm:equation}
 For all $n\ge0$,
 \[
 4\,a(n)=A(n)+3\,T(n).
