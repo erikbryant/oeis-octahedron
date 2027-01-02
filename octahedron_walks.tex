@@ -35,7 +35,7 @@ Roll a regular octahedron over its edges on the infinite triangular grid, $2n$ t
 \[
 4\,a(n)=A(n)+3\,T(n),
 \]
-where $A(n)$ is the classical number of closed walks on the honeycomb lattice and $T(n)$ counts the same walks with signs. We give an explicit formula for $T(n)$, a fivefold sum of products of binomial coefficients. The sequence $T(n)$ comes from a curve of genus $2$ that is not built from simpler curves. From the curve we derive a differential equation of order $4$ and a recurrence of order $8$ for $T(n)$. By a theorem of a companion paper, both orders are the smallest possible. The restoration equation also shows that about one return in four restores the octahedron, with a relative error of about $\frac{28}3\,(7/9)^n$.
+where $A(n)$ is the classical number of closed walks on the honeycomb lattice and $T(n)$ counts the same walks with signs. We give an explicit formula for $T(n)$, a fivefold sum of products of binomial coefficients. The sequence $T(n)$ comes from a curve of genus $2$ that is not built from simpler curves. From the curve we derive a differential equation of order $4$ and a recurrence of order $8$ for $T(n)$. By a theorem of a companion paper, both orders are the smallest possible. The curves of genus $2$ together form a K3 surface, and we deduce that $T(n)$ is not the constant term of $\Phi\Lambda^n$ for any Laurent polynomials $\Phi$ and $\Lambda$ in two variables. This result rules out the most common kinds of single and double sums for $T(n)$. The restoration equation also shows that about one return in four restores the octahedron, with a relative error of about $\frac{28}3\,(7/9)^n$.
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A15; Secondary 05A16, 11B37, 14H40, 60G50.
@@ -51,7 +51,7 @@ Place a regular octahedron with one face on a cell of the triangular grid. A \em
 
 The same question for a cube on the square grid is studied in~\cite{cube}. A returned cube has $12$ possible orientations. The number of walks that restore the cube is given by an equation with three terms, the \emph{restoration equation}, and the hardest of the three terms needs a curve of genus $4$. The octahedron turns out to be simpler in each respect: a returned octahedron has $4$ possible orientations, its restoration equation has two terms, and the curve has genus $2$. A companion paper~\cite{platonic} gives one theory for all four Platonic solids that roll over the plane. We use the companion paper only for the statement that the orders in Section~\ref{sec:ode} are the smallest possible.
 
-Section~\ref{sec:equation} reduces rolling to a rule about three colors and proves the restoration equation $4\,a(n)=A(n)+3\,T(n)$. Section~\ref{sec:T} studies $T(n)$. Section~\ref{sec:quarter} shows how fast the proportion of returns that restore the octahedron approaches $\frac14$, and that the generating function of $a(n)$ is not algebraic. Section~\ref{sec:loops} finds the shortest walks that restore the octahedron without undoing every roll.
+Section~\ref{sec:equation} reduces rolling to a rule about three colors and proves the restoration equation $4\,a(n)=A(n)+3\,T(n)$. Section~\ref{sec:T} studies $T(n)$. Section~\ref{sec:quarter} shows how fast the proportion of returns that restore the octahedron approaches $\frac14$, and that the generating function of $a(n)$ is not algebraic. Section~\ref{sec:loops} finds the shortest walks that restore the octahedron without undoing every roll. Section~\ref{sec:k3} proves that $T(n)$ is not a constant-term sequence in two variables.
 
 \paragraph{Relation to other work.} Which tiles a rolling polyhedron can reach is studied in~\cite{baes}, shortest rolling paths of the Platonic solids in~\cite{lam}, and rolling-cube puzzles in~\cite{buchin}. We know of no earlier count of the closed walks of an octahedron. That $a(n)$ satisfies some recurrence follows from a theorem of Bishop~\cite{bishop}, because the rolls generate a group with an abelian subgroup of finite index (see the remark after Theorem~\ref{thm:equation}). The theorem does not provide a recurrence.
 
@@ -422,16 +422,93 @@ Take any cell $c$. The other cells that share a point with $c$ are $12$ in numbe
 The other $6$ walks circle one of the three corners of the starting cell twice, in one of two directions. A single circuit is a half turn, and two equal half turns cancel.
 \end{proof}
 
+\section{\texorpdfstring{$T(n)$}{T(n)} is not a constant-term sequence in two variables}\label{sec:k3}
+
+Many single and double sums of products of binomial coefficients are constant terms of $\Phi\Lambda^n$, where $\Phi$ and $\Lambda$ are Laurent polynomials in two variables. This section proves that $T(n)$ is not of this form, nor a finite sum of sequences of this form. The reason is a surface: the curves $v^2=F(s,\lambda)$ together form a K3 surface, whereas every sequence of this form comes from a rational surface.
+
+\subsection{The surface behind \texorpdfstring{$T(n)$}{T(n)} is a K3 surface}
+
+This section proves that the surface $v^2=F(s,\lambda)$, in the three variables $s,\lambda,v$, is birational to a K3 surface.
+
+\begin{theorem}\label{thm:k3}
+The surface $v^2=F(s,\lambda)$ is birational to the elliptic K3 surface $y^2=x^3-3\,a(t)\,x-2\,b(t)$, where
+\begin{align*}
+a={}&16t^8-32t^7-200t^6+120t^5+857t^4+544t^3+24t^2+16,\\
+b={}&(4t^4-4t^3-27t^2-48t-20)\\
+&\times(16t^8-32t^7-200t^6+264t^5+809t^4-560t^3-1656t^2-960t-176).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Put $s=6+t(\lambda-1)(\lambda-4)$ and $m=\lambda-1$. Substituting into $F$ gives
+\[
+F(s,\lambda)=(\lambda-1)^2(\lambda-4)^4\,Q(t,m),
+\]
+\[
+Q=\bigl((1-t)m+3\bigr)\bigl(t^2m-4t-4\bigr)\bigl((4t^2+3t+1)m^2-(12t^2+12t+9)m+36(t+1)\bigr).
+\]
+So with $v=(\lambda-1)(\lambda-4)^2w$ the surface becomes $w^2=Q(t,m)$. For fixed $t$ the polynomial $Q$ has degree $4$ in $m$ and a root $m=3/(t-1)$ in $\Q(t)$. Hence $w^2=Q$ is an elliptic curve over $\Q(t)$, and the classical invariants of a quartic give the equation in the theorem, after scaling $x$ and $y$ by constants.
+
+The discriminant of the equation is a constant times
+\[
+a^3-b^2=\mathrm{const}\cdot(t-2)^2(t+1)^4(t+2)^2(2t-7)(2t+1)^3(3t+2)^2(t^2-3t-2)^2,
+\]
+of degree $18$. None of its roots is a root of $a$ or $b$, so the equation is minimal at every finite $t$. Since $a$ has degree $8$ and $b$ has degree $12$, the equation is also minimal at $t=\infty$, and the smooth elliptic surface that the equation defines has Euler number $24$. An elliptic surface over the projective line with a section and Euler number $24$ is a K3 surface~\cite{schuett}.
+\end{proof}
+
+A K3 surface has a holomorphic $2$-form that is not zero. Here the form is $dt\wedge dm/w=(\lambda-4)\,ds\wedge d\lambda/v$.
+
+\subsection{No formula for \texorpdfstring{$T(n)$}{T(n)} by constant terms in two variables}
+
+This section states and proves the main result of Section~\ref{sec:k3}. Let $\Phi$ and $\Lambda$ be rational functions of $z=(z_1,z_2)$ with complex coefficients, and let $\tau$ be a closed oriented surface in the space of all $(z_1,z_2)$ with $z_1z_2\ne0$ on which $\Phi$ and $\Lambda$ have no poles. We call
+\[
+\E_\tau\bigl[\Phi\Lambda^n\bigr]=\frac1{(2\pi i)^2}\iint_\tau\Phi\,\Lambda^n\,\frac{dz_1}{z_1}\,\frac{dz_2}{z_2}
+\]
+a \emph{constant-term sequence in two variables}. If $\Phi$ and $\Lambda$ are Laurent polynomials and $\tau$ is the torus $|z_1|=|z_2|=1$, then $\E_\tau[\Phi\Lambda^n]$ is the constant term of $\Phi\Lambda^n$.
+
+\begin{theorem}\label{thm:noct}
+$T(n)$ is not a finite sum of constant-term sequences in two variables, not even for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Suppose $T(n)=\sum_i\E_{\tau_i}[\Phi_i\Lambda_i^n]$ for all large $n$. Terms with constant $\Lambda_i$ contribute multiples of $\Lambda_i^n$.
+
+\emph{Step 1: the local system.} For $\lambda$ in the complement $U$ of a finite set, let $V$ be the first cohomology, with complex coefficients, of the curve $v^2=F(s,\lambda)$. The space $V$ has dimension $4$ and is isomorphic to its dual, by the intersection form. At the simple zero $\lambda=\frac17$ of the discriminant of $F$ exactly two branch points collide, so the loop around $\frac17$ acts on $V$ by a Dehn twist $\theta$. So $\theta$ has infinite order, and $\theta-1$ has rank $1$. Together with Theorem~\ref{thm:simple} this implies that the loops in $U$ act irreducibly on $V$, by the argument of~\cite[Lemma~4]{cube}. By Theorem~\ref{thm:integral}, the function $\mathcal G(\lambda)=\sum_nT(n)\lambda^{-n}$ is, up to a factor $\lambda/3$, the integral of the holomorphic differential $p_\lambda\,ds/v$ over a closed curve. Since $\mathcal G\ne0$ and $V$ is irreducible, the loops act on the space spanned by the branches of $\lambda^{-1}\mathcal G$ as on $V$.
+
+\emph{Step 2: the local system in the rational surface.} For large $|\lambda|$, up to a polynomial in $\lambda^{-1}$,
+\[
+\mathcal G(\lambda)=\sum_i\frac1{(2\pi i)^2}\iint_{\tau_i}\frac{\lambda\,\Phi_i}{\lambda-\Lambda_i}\,\frac{dz_1}{z_1}\,\frac{dz_2}{z_2}.
+\]
+Let $W_i$ be the set of $z$ with $z_1z_2\ne0$ at which $\Phi_i$ and $\Lambda_i$ have no poles, and let $D_{i,\lambda}$ be the curve $\Lambda_i=\lambda$ in $W_i$. After removing finitely many points from $U$, the groups $H_2(W_i\setminus D_{i,\lambda})$ form a local system on $U$, and continuing $\mathcal G$ along a loop moves the classes of the $\tau_i$. So the space spanned by the branches of $\mathcal G$, up to rational functions of $\lambda$, is a quotient of a subspace of $\bigoplus_iH_2(W_i\setminus D_{i,\lambda})$. By the exact sequence
+\[
+H_1(D_{i,\lambda})\to H_2(W_i\setminus D_{i,\lambda})\to H_2(W_i),
+\]
+in which the loops act trivially on the last group, $V$ is a constituent of $H_1(D_{i,\lambda},\C)$ for some $i$ with $\Lambda_i$ not constant. Let $\overline D_\lambda$ be the smooth compact curve that contains $D_{i,\lambda}$. The kernel of $H_1(D_{i,\lambda})\to H_1(\overline D_\lambda)$ is spanned by small circles around the missing points. The loops permute these circles, so the loops act on the kernel through a finite group. By Step~1, $V$ is not a constituent of the kernel, so $V$ is a constituent of $H_1(\overline D_\lambda,\C)$, and by duality of $H^1(\overline D_\lambda,\C)$.
+
+\emph{Step 3: the $2$-forms.} Resolving the points where $\Lambda_i$ is undefined gives a smooth projective surface $X$ with a map $f:X\to\mathbb P^1$ that extends $\Lambda_i$ and whose fibers are the curves $\overline D_\lambda$. Since $X$ is birational to the plane, $X$ has no holomorphic $2$-forms other than $0$, that is, $H^{2,0}(X)=0$. Let $j$ be the inclusion of $U$ in $\mathbb P^1$. The group $H^1(\mathbb P^1,j_*R^1f_*\C)$ has a Hodge structure that is a subquotient of that of $H^2(X)$~\cite{zucker}, so its part of type $(2,0)$ is $0$.
+
+By Deligne~\cite{deligne,finitude}, $R^1f_*\C$ is a direct sum of irreducible local systems, and the part that is isomorphic to a multiple of $V$ is $V\otimes M$, where $M\ne0$ is a fixed Hodge structure of weight $0$ and $V$ has the Hodge structure of the curves $v^2=F(s,\lambda)$. Both types $(1,0)$ and $(0,1)$ occur in $V$, and no other types occur in $R^1f_*\C$. So $M$ is of type $(0,0)$. Hence $H^1(\mathbb P^1,j_*V)\otimes M$ is a direct summand of $H^1(\mathbb P^1,j_*R^1f_*\C)$, and $H^1(\mathbb P^1,j_*V)$ has no part of type $(2,0)$.
+
+Now let $S$ be the K3 surface of Theorem~\ref{thm:k3}, blown up so that $\lambda$ is a map $S\to\mathbb P^1$. Its general fiber is the curve $v^2=F(s,\lambda)$. The remaining parts of $H^2(S)$, besides $H^1(\mathbb P^1,j_*V)$, are spanned by classes of curves: a fiber, the components of fibers, and a curve that meets every fiber. These classes have type $(1,1)$. So the holomorphic $2$-form of $S$ gives a nonzero element of type $(2,0)$ in $H^1(\mathbb P^1,j_*V)$. This is a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:nosum}
+Let $N\ge1$, and let $d_1,\dots,d_N,d\in\Z^2$, $e_i,f_i\in\Z$ and $c_i\in\C$ with $e_i,f_i\ge0$. Then $T(n)$ is not given for all large $n$ by
+\[
+\sum_{\substack{k_1,\dots,k_N\ge0\\ k_1d_1+\dots+k_Nd_N=n\,d}}\ \prod_{i=1}^Nc_i^{k_i}\binom{e_in+f_i}{k_i}.
+\]
+\end{corollary}
+\begin{proof}
+The sum is the constant term of $\Phi\Lambda^n$ with $\Phi=\prod_i(1+c_iz^{d_i})^{f_i}$ and $\Lambda=z^{-d}\prod_i(1+c_iz^{d_i})^{e_i}$.
+\end{proof}
+
+For $N=3$ and $N=4$ these are single and double sums, if the vectors $d_i$ span the plane. The Franel numbers $\sum_k\binom nk^3$ are an example with $N=3$.
+
+\paragraph{Comparison with the cube.} For the hardest term of the cube's restoration equation the corresponding surface is rational, and that term is a sum of constant-term sequences in two variables~\cite[Section~6.3]{cube}. In this one respect the octahedron is the harder of the two solids.
+
 \section{Open question: a shorter formula for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:open}
 
-Can the fivefold sum in Theorem~\ref{thm:sum} be reduced to a single or double sum of products of binomial coefficients? This section records a computer search that found no such sum. The search is evidence, not a proof.
+Can the fivefold sum in Theorem~\ref{thm:sum} be reduced to a single or double sum of products of binomial coefficients? Theorem~\ref{thm:noct} excludes the sums that are constant terms in two variables. The theorem does not exclude single or double sums that are constant terms only in three or more variables.
 
-Many classical double sums are constant terms of $\Lambda^n$, where $\Lambda$ is a monomial times a product of four binomial factors in two variables $z=(z_1,z_2)$; three factors give single sums. We tested all $19\,466\,752$ products of three or four factors $(\mu+\nu z^\delta)^\epsilon$ in which
-\begin{itemize}
-\item $\delta$ is one of $(1,0)$, $(0,1)$, $(1,\pm1)$, $(2,\pm1)$, $(1,\pm2)$, $(2,0)$, $(0,2)$, $(2,\pm2)$, and one factor has $\delta=(1,0)$;
-\item $(\mu,\nu)$ is one of $(1,\pm1)$, $(1,\pm2)$, $(2,\pm1)$, $(1,\pm3)$, and $\epsilon$ is $1$ or $2$.
-\end{itemize}
-Each product was combined with every monomial that gives $\Lambda$ a nonzero constant term. Even after multiplying $\Lambda$ by a constant and adding a constant to $\Lambda$, no constant terms of $\Lambda,\dots,\Lambda^4$ matched $T(1),\dots,T(4)$. As a control, the same search with three factors finds the Franel numbers $\sum_k\binom nk^3$.
+A computer experiment gave no reduction of the fivefold sum itself. If one of the five sums could be replaced by a hypergeometric term, a fourfold sum would remain. Write $k=i+2h$, so that the summation runs over points $(j,c,d,i,h)$ of a lattice, and fix $n=40$. We summed the terms along lines of this lattice in the directions of $\{-2,\dots,2\}^5$, through $60$ random points. A hypergeometric term typically has only small prime factors. In each of the $1239$ directions in which some of these lines contain at least three nonzero terms, sums with a prime factor above $89$ occurred. The experiment is evidence, not a proof.
 
 \section{Reproducibility}
 
@@ -455,11 +532,15 @@ Claude, an AI system developed by Anthropic, was used extensively in this work: 
 \bibitem{cube} E.~Bryant, Closed walks of a rolling die need a curve of genus 4, preprint, 2026, \url{https://github.com/erikbryant/oeis-A403386}.
 \bibitem{platonic} E.~Bryant, Which curves count the closed walks of a rolling Platonic solid?, preprint, 2027, \url{https://github.com/erikbryant/rolling-solids}.
 \bibitem{buchin} K.~Buchin, M.~Buchin, E.~D.~Demaine, M.~L.~Demaine, D.~El-Khechen, S.~Fekete, C.~Knauer, A.~Schulz and P.~Taslakian, On rolling cube puzzles, in \emph{Proc.\ 19th Canadian Conference on Computational Geometry (CCCG 2007)}, Ottawa, 2007, 141--144.
+\bibitem{deligne} P.~Deligne, Th\'eorie de Hodge, II, \emph{Inst.\ Hautes \'Etudes Sci.\ Publ.\ Math.} \textbf{40} (1971), 5--57.
+\bibitem{finitude} P.~Deligne, Un th\'eor\`eme de finitude pour la monodromie, in \emph{Discrete Groups in Geometry and Analysis}, Progr.\ Math.\ \textbf{67}, Birkh\"auser, 1987, 1--19.
 \bibitem{flajolet} P.~Flajolet, Analytic models and ambiguity of context-free languages, \emph{Theoret.\ Comput.\ Sci.} \textbf{49} (1987), 283--309.
 \bibitem{lam} N.~T.~Lam, I.~Howard and L.~Cui, Path planning for the Platonic solids on prescribed grids by edge-rolling, \emph{PLoS ONE} (2021), \url{https://doi.org/10.1371/journal.pone.0252613}.
 \bibitem{oeisA} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A002893, \url{https://oeis.org/A002893}.
 \bibitem{oeistree} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A089022, \url{https://oeis.org/A089022}.
+\bibitem{schuett} M.~Sch\"utt and T.~Shioda, Elliptic surfaces, in \emph{Algebraic Geometry in East Asia---Seoul 2008}, Adv.\ Stud.\ Pure Math.\ \textbf{60}, Math.\ Soc.\ Japan, 2010, 51--160.
 \bibitem{tate} J.~Tate, Endomorphisms of abelian varieties over finite fields, \emph{Invent.\ Math.} \textbf{2} (1966), 134--144.
+\bibitem{zucker} S.~Zucker, Hodge theory with degenerating coefficients: $L_2$ cohomology in the Poincar\'e metric, \emph{Ann.\ of Math.}\ (2) \textbf{109} (1979), 415--476.
 \end{thebibliography}
 
 \end{document}

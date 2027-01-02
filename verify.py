@@ -175,6 +175,31 @@ check("exact: discriminant of F", expand(
     disc + 1024 * L**3 * (L - 1)**12 * (L - 4)**16 * (L - 7)**3 * (7 * L - 1)
     * (L**2 - 9 * L + 16)**2) == 0)
 
+# ---------------------------------------------------------- the K3 surface
+
+m = L - 1
+lin1, lin2 = (1 - t) * m + 3, t**2 * m - 4 * t - 4
+quad = (4*t**2 + 3*t + 1) * m**2 - (12*t**2 + 12*t + 9) * m + 36 * (t + 1)
+check("exact: F becomes a square times a quartic for s = 6 + t(L-1)(L-4)", expand(
+    F.subs(s, 6 + t * m * (L - 4)) - m**2 * (L - 4)**4 * lin1 * lin2 * quad) == 0)
+q4, q3, q2, q1, q0 = Poly(expand((lin1 * lin2 * quad).subs(L, u + 1)), u).all_coeffs()
+k3a = (16*t**8 - 32*t**7 - 200*t**6 + 120*t**5 + 857*t**4 + 544*t**3
+       + 24*t**2 + 16)
+k3b = ((4*t**4 - 4*t**3 - 27*t**2 - 48*t - 20)
+       * (16*t**8 - 32*t**7 - 200*t**6 + 264*t**5 + 809*t**4 - 560*t**3
+          - 1656*t**2 - 960*t - 176))
+inv_I = 12*q4*q0 - 3*q3*q1 + q2**2
+inv_J = 72*q4*q2*q0 + 9*q3*q2*q1 - 27*q4*q1**2 - 27*q0*q3**2 - 2*q2**3
+# y^2 = x^3 - 27 I x - 27 J is y^2 = x^3 - 3a x - 2b after scaling by 3^2 and 3^3
+check("exact: the invariants of the quartic give a(t) and b(t)",
+      expand(-27 * inv_I + 3**4 * 3 * k3a) == 0
+      and expand(-27 * inv_J + 3**6 * 2 * k3b) == 0)
+bad = ((t - 2)**2 * (t + 1)**4 * (t + 2)**2 * (2*t - 7) * (2*t + 1)**3
+       * (3*t + 2)**2 * (t**2 - 3*t - 2)**2)
+ratio = cancel((k3a**3 - k3b**2) / bad)
+check("exact: its discriminant, which has no root in common with a(t)",
+      ratio.is_number and ratio != 0 and gcd(k3a, bad) == 1)
+
 # --------------------------------------------- the Jacobian is simple (mod 13)
 
 q = 13
