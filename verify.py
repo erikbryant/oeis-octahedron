@@ -10,7 +10,9 @@ guard against mistakes.
 import cmath
 import math
 import sys
+from collections import defaultdict
 from fractions import Fraction
+from functools import lru_cache
 
 from sympy import (I, Poly, QQ, Rational, cancel, diff, discriminant, expand,
                    factor_list, fraction, gcd, gcdex, igcd, ilcm, lcm, rem,
@@ -211,6 +213,52 @@ for k in range(1, 31):
     power = Poly(resultant(frob.as_expr(), u - t**k, t), u)
     distinct &= gcd(power, power.diff(u)).degree() == 0
 check("exact: the k-th powers of its roots stay distinct, k <= 30", distinct)
+
+# ------------------------------------------------------- the explicit formula
+
+check("exact: L^3 det(I - HH*/L) in terms of g = 1 + e", expand(
+    L * (L - 4)**2 - (t - (L - 1)) * (u - (L - 1))
+    - (L * (L - 4)**2 - (L - (1 + t)) * (L - (1 + u)))) == 0)
+
+
+def binom(n, k):
+    return math.comb(n, k) if 0 <= k <= n else 0
+
+
+@lru_cache(None)
+def G(c, d):
+    return sum(binom(c, i) * binom(d, k) * binom(i + k, (i + k) // 2)
+               * binom(c + d - i - k, c - (3 * i - k) // 2)
+               for i in range(c + 1) for k in range(i % 2, d + 1, 2))
+
+
+def average_of_powers(c, d):
+    """The average of g^c conj(g)^d, g = 1 + X + Y + 1/(XY), by multiplying out."""
+    poly = {(0, 0): 1}
+    for sign in [1] * c + [-1] * d:
+        new = defaultdict(int)
+        for (x, y), w in poly.items():
+            for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, -1)):
+                new[x + sign * dx, y + sign * dy] += w
+        poly = new
+    return poly.get((0, 0), 0)
+
+
+def explicit_T(n):
+    total = Fraction(2 * 4**n)
+    for j in range(1, n + 1):
+        for c in range(min(j, n - j) + 1):
+            for d in range(min(j, n - j - c) + 1):
+                total += (Fraction(n, j) * (-1)**(c + d) * binom(j, c) * binom(j, d)
+                          * binom(n + j - c - d - 1, 2 * j - 1)
+                          * 4**(n - j - c - d) * G(c, d))
+    return total / 3
+
+
+check("G(c,d) is the average of g^c conj(g)^d, c, d <= 7",
+      all(G(c, d) == average_of_powers(c, d) for c in range(8) for d in range(8)))
+check("the explicit formula gives T(n), n = 1 to 30",
+      all(explicit_T(n) == T[n] for n in range(1, 31)))
 
 # ------------------------------------------------- the differential equation
 

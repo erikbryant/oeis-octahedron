@@ -35,7 +35,7 @@ Roll a regular octahedron over its edges on the infinite triangular grid, $2n$ t
 \[
 4\,a(n)=A(n)+3\,T(n),
 \]
-where $A(n)$ is the classical number of closed walks on the honeycomb lattice and $T(n)$ counts the same walks with signs. The sequence $T(n)$ comes from a curve of genus $2$ that is not built from simpler curves. From the curve we derive a differential equation of order $4$ and a recurrence of order $8$ for $T(n)$. By a theorem of a companion paper, both orders are the smallest possible. The restoration equation also shows that about one return in four restores the octahedron, with a relative error of about $\frac{28}3\,(7/9)^n$.
+where $A(n)$ is the classical number of closed walks on the honeycomb lattice and $T(n)$ counts the same walks with signs. We give an explicit formula for $T(n)$, a fivefold sum of products of binomial coefficients. The sequence $T(n)$ comes from a curve of genus $2$ that is not built from simpler curves. From the curve we derive a differential equation of order $4$ and a recurrence of order $8$ for $T(n)$. By a theorem of a companion paper, both orders are the smallest possible. The restoration equation also shows that about one return in four restores the octahedron, with a relative error of about $\frac{28}3\,(7/9)^n$.
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A15; Secondary 05A16, 11B37, 14H40, 60G50.
@@ -139,7 +139,7 @@ The remaining $A(n)-a(n)=\frac34\bigl(A(n)-T(n)\bigr)$ returns end in one of the
 
 \section{The signed count \texorpdfstring{$T(n)$}{T(n)}}\label{sec:T}
 
-This section shows that $T(n)$ comes from a curve of genus $2$, proves that the curve is not built from simpler curves, and derives a differential equation and a recurrence.
+This section gives an explicit formula for $T(n)$, shows that $T(n)$ comes from a curve of genus $2$, proves that the curve is not built from simpler curves, and derives a differential equation and a recurrence.
 
 \subsection{\texorpdfstring{$T(n)$}{T(n)} from the eigenvalues of a \texorpdfstring{$3\times3$}{3x3} matrix}
 
@@ -167,6 +167,39 @@ Expand the determinant.
 \end{proof}
 
 In \eqref{eq:p}, $\lambda$ is real; in general we write $\eb=X^{-1}+Y^{-1}+Z^{-1}$ and $|e-(\lambda-1)|^2$ stands for $(e-\lambda+1)(\eb-\lambda+1)$. As $l,r,b$ range over the unit circle, $(X,Y)$ is uniformly distributed over the torus $|X|=|Y|=1$. So $T(n)$ depends only on the cubic \eqref{eq:p} and the distribution of $e$.
+
+\subsection{An explicit formula for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:sum}
+
+This section proves that $T(n)$ is an explicit finite sum of products of binomial coefficients. Here $\binom Nm$ is read as $0$ unless $0\le m\le N$. For $c,d\ge0$ let
+\begin{equation}\label{eq:G}
+G(c,d)=\sum_{\substack{0\le i\le c,\ 0\le k\le d\\ i+k\text{ even}}}\binom ci\binom dk\binom{i+k}{\frac{i+k}2}\binom{c+d-i-k}{c-\frac{3i-k}2}.
+\end{equation}
+
+\begin{theorem}\label{thm:sum}
+For all $n\ge1$,
+\[
+3\,T(n)=2\cdot4^n+\sum_{j=1}^n\frac nj\sum_{\substack{0\le c,d\le j\\ c+d\le n-j}}(-1)^{c+d}\binom jc\binom jd\binom{n+j-c-d-1}{2j-1}\,4^{\,n-j-c-d}\,G(c,d).
+\]
+\end{theorem}
+\begin{proof}
+Let $g=1+e$ and $x=1/\lambda$. Multiplying \eqref{eq:p} by $x^3$ gives
+\[
+\det(I-x\,HH^*)=(1-4x)^2-x\,|1-xg|^2 .
+\]
+For small $x$, $\sum_{n\ge1}\tr\,(HH^*)^n\,x^n/n=-\log\det(I-x\,HH^*)$, so $\tr\,(HH^*)^n$ is $n$ times the coefficient of $x^n$ in
+\[
+-2\log(1-4x)+\sum_{j\ge1}\frac{x^j}j\cdot\frac{(1-xg)^j(1-x\bar g)^j}{(1-4x)^{2j}} .
+\]
+The first term contributes $2\cdot4^n$. In the sum over $j$, expand the powers of $1-xg$ and $1-x\bar g$, and use that the coefficient of $x^m$ in $(1-4x)^{-2j}$ is $\binom{m+2j-1}{2j-1}4^m$, with $m=n-j-c-d$. By \eqref{eq:trace} this proves the theorem, if $G(c,d)$ is the average of $g^c\,\bar g^d$.
+
+To compute this average, put $X=\zeta^2$, $Y=\omega/\zeta$ and $Z=1/(\omega\zeta)$. If $\zeta$ and $\omega$ are independent and uniformly distributed on the unit circle, then $(X,Y)$ is uniformly distributed on the torus. With $\alpha=\zeta+\zeta^{-1}$ and $\beta=\omega+\omega^{-1}$,
+\[
+g=\zeta\alpha+\zeta^{-1}\beta,\qquad \bar g=\zeta^{-1}\alpha+\zeta\beta .
+\]
+Hence $g^c\,\bar g^d$ is the sum over $i$ and $k$ of $\binom ci\binom dk\,\beta^{i+k}\,\alpha^{c+d-i-k}\,\zeta^{c-d-2i+2k}$. The average of $\beta^{i+k}$ is $\binom{i+k}{(i+k)/2}$ if $i+k$ is even, and $0$ otherwise. The average of $\alpha^N\zeta^M$ is $\binom N{(N+M)/2}$ if $N+M$ is even. Here $N=c+d-i-k$ and $M=c-d-2i+2k$, so $\frac{N+M}2=c-\frac{3i-k}2$, which gives~\eqref{eq:G}.
+\end{proof}
+
+With Theorem~\ref{thm:equation}, the formula for $T(n)$ gives an explicit formula for $a(n)$. The five summation indices are $j$, $c$, $d$, $i$ and $k$. Section~\ref{sec:open} asks whether fewer are enough.
 
 \subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)}}
 
@@ -389,9 +422,16 @@ Take any cell $c$. The other cells that share a point with $c$ are $12$ in numbe
 The other $6$ walks circle one of the three corners of the starting cell twice, in one of two directions. A single circuit is a half turn, and two equal half turns cancel.
 \end{proof}
 
-\section{Open question: a simpler formula for \texorpdfstring{$T(n)$}{T(n)}}
+\section{Open question: a shorter formula for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:open}
 
-Is there an explicit formula for $T(n)$ as a single or double sum of products of binomial coefficients?
+Can the fivefold sum in Theorem~\ref{thm:sum} be reduced to a single or double sum of products of binomial coefficients? This section records a computer search that found no such sum. The search is evidence, not a proof.
+
+Many classical double sums are constant terms of $\Lambda^n$, where $\Lambda$ is a monomial times a product of four binomial factors in two variables $z=(z_1,z_2)$; three factors give single sums. We tested all $19\,466\,752$ products of three or four factors $(\mu+\nu z^\delta)^\epsilon$ in which
+\begin{itemize}
+\item $\delta$ is one of $(1,0)$, $(0,1)$, $(1,\pm1)$, $(2,\pm1)$, $(1,\pm2)$, $(2,0)$, $(0,2)$, $(2,\pm2)$, and one factor has $\delta=(1,0)$;
+\item $(\mu,\nu)$ is one of $(1,\pm1)$, $(1,\pm2)$, $(2,\pm1)$, $(1,\pm3)$, and $\epsilon$ is $1$ or $2$.
+\end{itemize}
+Each product was combined with every monomial that gives $\Lambda$ a nonzero constant term. Even after multiplying $\Lambda$ by a constant and adding a constant to $\Lambda$, no constant terms of $\Lambda,\dots,\Lambda^4$ matched $T(1),\dots,T(4)$. As a control, the same search with three factors finds the Franel numbers $\sum_k\binom nk^3$.
 
 \section{Reproducibility}
 

@@ -22,6 +22,7 @@ $$4\thinspace a(n)=A(n)+3\thinspace T(n)$$
 
 - $A(n)$ is the number of closed walks on the honeycomb lattice, [A002893](https://oeis.org/A002893). It asks: is the octahedron back on its cell?
 - $T(n)$ counts the same walks with signs. It comes from a curve of genus 2 that is not built from simpler curves.
+- $T(n)$ has an explicit formula, a fivefold sum of products of binomial coefficients. Whether a single or double sum exists is open.
 - The generating function of $T(n)$ satisfies a differential equation of order 4, and $T(n)$ satisfies a recurrence of order 8. Both orders are the smallest possible, by a theorem in [the companion paper on all rolling Platonic solids](https://github.com/erikbryant/rolling-solids).
 - About one return in four restores the octahedron, with a relative error of about $\frac{28}{3}(7/9)^n$.
 - The shortest walks that restore the octahedron without undoing every roll have 12 rolls, and there are 30 such walks.
