@@ -6,7 +6,7 @@ authors:
   - family-names: Bryant
     given-names: Erik
 version: "0.1.0"
-date-released: "2026-12-31"
+date-released: "2027-01-01"
 license: MIT
 keywords:
   - integer sequences

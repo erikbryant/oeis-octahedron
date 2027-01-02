@@ -25,7 +25,7 @@
 
 \title{Closed Walks of a Rolling Octahedron\\ Need a Curve of Genus 2}
 \author{Erik Bryant}
-\date{First posted December 30, 2026\\ This version: December 31, 2026}
+\date{First posted December 30, 2026\\ This version: January 1, 2027}
 
 \begin{document}
 \maketitle
@@ -35,7 +35,7 @@ Roll a regular octahedron over its edges on the infinite triangular grid, $2n$ t
 \[
 4\,a(n)=A(n)+3\,T(n),
 \]
-where $A(n)$ is the classical number of closed walks on the honeycomb lattice and $T(n)$ counts the same walks with signs. The sequence $T(n)$ comes from a curve of genus $2$ that is not built from simpler curves. From the curve we derive a differential equation of order $4$ and a recurrence that produces every $T(n)$ from $T(0)$, $T(1)$ and $T(2)$. The restoration equation also shows that about one return in four restores the octahedron, with a relative error of about $\frac{28}3\,(7/9)^n$.
+where $A(n)$ is the classical number of closed walks on the honeycomb lattice and $T(n)$ counts the same walks with signs. The sequence $T(n)$ comes from a curve of genus $2$ that is not built from simpler curves. From the curve we derive a differential equation of order $4$ and a recurrence of order $8$ for $T(n)$. By a theorem of a companion paper, both orders are the smallest possible. The restoration equation also shows that about one return in four restores the octahedron, with a relative error of about $\frac{28}3\,(7/9)^n$.
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A15; Secondary 05A16, 11B37, 14H40, 60G50.
@@ -49,7 +49,7 @@ Place a regular octahedron with one face on a cell of the triangular grid. A \em
 1,\ 3,\ 15,\ 87,\ 543,\ 3543,\ 23853,\ 164685,\ 1162623,\ 8380275,\ \dots
 \]
 
-The same question for a cube on the square grid is studied in~\cite{cube}. A returned cube has $12$ possible orientations. The number of walks that restore the cube is given by an equation with three terms, the \emph{restoration equation}, and the hardest of the three terms needs a curve of genus $4$. The octahedron turns out to be simpler in each respect: a returned octahedron has $4$ possible orientations, its restoration equation has two terms, and the curve has genus $2$.
+The same question for a cube on the square grid is studied in~\cite{cube}. A returned cube has $12$ possible orientations. The number of walks that restore the cube is given by an equation with three terms, the \emph{restoration equation}, and the hardest of the three terms needs a curve of genus $4$. The octahedron turns out to be simpler in each respect: a returned octahedron has $4$ possible orientations, its restoration equation has two terms, and the curve has genus $2$. A companion paper~\cite{platonic} gives one theory for all four Platonic solids that roll over the plane. We use the companion paper only for the statement that the orders in Section~\ref{sec:ode} are the smallest possible.
 
 Section~\ref{sec:equation} reduces rolling to a rule about three colors and proves the restoration equation $4\,a(n)=A(n)+3\,T(n)$. Section~\ref{sec:T} studies $T(n)$. Section~\ref{sec:quarter} shows how fast the proportion of returns that restore the octahedron approaches $\frac14$, and that the generating function of $a(n)$ is not algebraic. Section~\ref{sec:loops} finds the shortest walks that restore the octahedron without undoing every roll.
 
@@ -248,9 +248,9 @@ which is irreducible over $\Q$. Let $\alpha_1,\dots,\alpha_4$ be its roots. Over
 Suppose $\alpha_i^k=\alpha_j^k$ for some $k$ and $i\ne j$. Then $\alpha_i/\alpha_j$ is a root of unity, of order $h$ say, in the splitting field of $f$. The roots of $f$ come in two pairs with product $13$, which Galois automorphisms respect, so this field has degree at most $8$. Hence $\varphi(h)\le8$, so $h\le30$, and $\alpha_i^h=\alpha_j^h$. But an exact computation shows that the numbers $\alpha_1^h,\dots,\alpha_4^h$ are distinct for each $h\le30$.
 \end{proof}
 
-\subsection{A differential equation and a recurrence for \texorpdfstring{$T(n)$}{T(n)}}
+\subsection{A differential equation and recurrences for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:ode}
 
-This section proves a linear differential equation of order $4$ for the generating function of $T(n)$, and turns the equation into a recurrence that determines every $T(n)$ from $T(0)$, $T(1)$ and $T(2)$.
+This section proves a linear differential equation of order $4$ for the generating function of $T(n)$ and turns the equation into a recurrence that determines every $T(n)$ from $T(0)$, $T(1)$ and $T(2)$. The section then proves a recurrence of order $8$, and states that the orders $4$ and $8$ are the smallest possible.
 
 \begin{theorem}\label{thm:ode}
 Let $\vartheta=\lambda\,d/d\lambda$. There are explicit polynomials $C_0,\dots,C_4\in\Z[\lambda]$ of degree at most $20$, with coefficients of at most $14$ digits (file \texttt{ode\_T.txt}), such that
@@ -286,6 +286,40 @@ Since $\vartheta\lambda^{-n}=-n\lambda^{-n}$, the left side is the coefficient o
 \end{proof}
 
 With Theorem~\ref{thm:equation} the recurrence gives $a(n)$ as well.
+
+The recurrence in Theorem~\ref{thm:recurrence} has order $20$. There is a much shorter one.
+
+\begin{theorem}\label{thm:short}
+For all $n\ge0$, $T(n)$ satisfies a linear recurrence
+\[
+\sum_{i=0}^8p_i(n)\,T(n+i)=0
+\]
+of order $8$. The polynomials $p_i$ have degree $16$ and integer coefficients of at most $21$ digits (file \texttt{recurrence\_T8.txt}).
+\end{theorem}
+\begin{proof}
+Let $R_8$ be the recurrence in the file, and $R_{20}$ the recurrence of Theorem~\ref{thm:recurrence}. The program \texttt{verify.py} checks three facts exactly.
+\begin{enumerate}
+\item $R_8$ holds for $n=0,\dots,12$.
+\item $p_8$ is the product of $7(n+6)(n+7)(n+8)^2$ and a polynomial with positive coefficients, so $p_8(n)\ne0$ for $n\ge0$.
+\item $R_8$ implies $R_{20}$: over the field $\Q(n)$, if $s(n),\dots,s(n+7)$ are arbitrary and $s(n+8),\dots,s(n+20)$ are computed from them with $R_8$, then $s(n),\dots,s(n+20)$ satisfy $R_{20}$. After multiplication by $p_8(n)\,p_8(n+1)\cdots p_8(n+12)$ this says that eight polynomials in $n$ are $0$. Their degree is at most $4+13\cdot16=212$, so it is enough to evaluate the polynomials at $213$ integers.
+\end{enumerate}
+We show by induction that $R_8$ holds at every $n\ge0$. Suppose that $R_8$ holds at $0,\dots,N-1$ with $N\ge13$. Let $t$ be the value that $R_8$ at $N$ assigns to $T(N+8)$. Since $R_8$ implies $R_{20}$, the numbers $T(N-12),\dots,T(N+7),t$ satisfy $R_{20}$. The numbers $T(N-12),\dots,T(N+7),T(N+8)$ satisfy $R_{20}$ by Theorem~\ref{thm:recurrence}. The coefficient of the last number in $R_{20}$ is $3087\,m^2(m-1)(m-2)$ with $m=N+8$, which is not $0$. So $T(N+8)=t$, and $R_8$ holds at $N$.
+\end{proof}
+
+The recurrence was found by fitting a recurrence to computed values of $T(n)$. The proof does not depend on how the recurrence was found. For large $n$ the recurrence approaches one with constant coefficients, with the characteristic polynomial
+\[
+(Z-7)(Z-4)^2(Z-1)^2(7Z-1)(Z^2-9Z+16).
+\]
+This polynomial is also a factor of the leading coefficient $C_4$, with $Z$ in place of $\lambda$.
+
+\begin{theorem}\label{thm:smallest}
+No linear differential equation with polynomial coefficients for the generating function of $T(n)$ has order less than $4$, and no linear recurrence with polynomial coefficients that $T(n)$ satisfies for all sufficiently large $n$ has order less than $8$. For $a(n)$ the smallest orders are $6$ and $10$.
+\end{theorem}
+\begin{proof}
+See~\cite[Theorems~10 and~14, Corollaries~13 and~19]{platonic}.
+\end{proof}
+
+The generating function of $A(n)$ satisfies an equation of order $2$, and $A(n)$ satisfies a recurrence of order $2$. So the orders $6=2+4$ and $10=2+8$ for $a(n)$ are the sums of the orders for the two terms of the restoration equation.
 
 \section{About one return in four restores the octahedron}\label{sec:quarter}
 
@@ -355,12 +389,9 @@ Take any cell $c$. The other cells that share a point with $c$ are $12$ in numbe
 The other $6$ walks circle one of the three corners of the starting cell twice, in one of two directions. A single circuit is a half turn, and two equal half turns cancel.
 \end{proof}
 
-\section{Open questions about \texorpdfstring{$T(n)$}{T(n)}}
+\section{Open question: a simpler formula for \texorpdfstring{$T(n)$}{T(n)}}
 
-\begin{enumerate}
-\item Is there a differential equation for $\sum_nT(n)\lambda^{-n}$ of order less than $4$, and what is the smallest order of a linear recurrence with polynomial coefficients for $T(n)$? Fitting computed terms suggests that recurrences of order $10$ exist, with coefficients of degree $8$ in $n$.
-\item Is there an explicit formula for $T(n)$ as a single or double sum of products of binomial coefficients?
-\end{enumerate}
+Is there an explicit formula for $T(n)$ as a single or double sum of products of binomial coefficients?
 
 \section{Reproducibility}
 
@@ -370,6 +401,7 @@ The following files accompany this paper.
 \item \texttt{generate\_terms.py}: counts $a(n)$ directly, by dynamic programming with the rule of Proposition~\ref{prop:rule}. The file \texttt{terms.txt} holds its output for $0\le n\le100$.
 \item \texttt{verify.py}: all computations used in the proofs, in exact arithmetic, and numerical checks of the other claims (requires \texttt{sympy}). Among them, the recurrence of Theorem~\ref{thm:recurrence}, started from $T(0)$, $T(1)$ and $T(2)$, agrees with the direct count for $n\le100$.
 \item \texttt{ode\_T.txt}: the polynomials of Theorem~\ref{thm:ode}. Line $i+1$ lists the coefficients of $C_i(\lambda)$, constant term first.
+\item \texttt{recurrence\_T8.txt}: the polynomials of Theorem~\ref{thm:short}. Line $i+1$ lists the coefficients of $p_i(n)$, constant term first.
 \end{itemize}
 
 \section*{Acknowledgments}
@@ -381,6 +413,7 @@ Claude, an AI system developed by Anthropic, was used extensively in this work: 
 \bibitem{baes} A.~Baes, E.~D.~Demaine, M.~L.~Demaine, E.~Hartung, S.~Langerman, J.~O'Rourke, R.~Uehara, Y.~Uno and A.~Williams, Rolling polyhedra on tessellations, in \emph{11th International Conference on Fun with Algorithms (FUN 2022)}, LIPIcs \textbf{226} (2022), 6:1--6:16.
 \bibitem{bishop} A.~Bishop, On groups whose cogrowth series is the diagonal of a rational series, \emph{Internat.\ J.~Algebra Comput.} \textbf{34} (2024), no.~8; arXiv:2301.07589.
 \bibitem{cube} E.~Bryant, Closed walks of a rolling die need a curve of genus 4, preprint, 2026, \url{https://github.com/erikbryant/oeis-A403386}.
+\bibitem{platonic} E.~Bryant, Which curves count the closed walks of a rolling Platonic solid?, preprint, 2027, \url{https://github.com/erikbryant/rolling-solids}.
 \bibitem{buchin} K.~Buchin, M.~Buchin, E.~D.~Demaine, M.~L.~Demaine, D.~El-Khechen, S.~Fekete, C.~Knauer, A.~Schulz and P.~Taslakian, On rolling cube puzzles, in \emph{Proc.\ 19th Canadian Conference on Computational Geometry (CCCG 2007)}, Ottawa, 2007, 141--144.
 \bibitem{flajolet} P.~Flajolet, Analytic models and ambiguity of context-free languages, \emph{Theoret.\ Comput.\ Sci.} \textbf{49} (1987), 283--309.
 \bibitem{lam} N.~T.~Lam, I.~Howard and L.~Cui, Path planning for the Platonic solids on prescribed grids by edge-rolling, \emph{PLoS ONE} (2021), \url{https://doi.org/10.1371/journal.pone.0252613}.

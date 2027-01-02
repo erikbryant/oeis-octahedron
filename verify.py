@@ -301,6 +301,42 @@ for n in range(3, N_TERMS + 1):
 check("from T(0), T(1), T(2) the recurrence gives every T(n) counted directly, "
       f"n <= {N_TERMS}", seq == T)
 
+# ------------------------------------------------------ the recurrence of order 8
+
+with open("recurrence_T8.txt") as f:
+    short = [Poly([int(c) for c in line.split()][::-1], n_) for line in f]
+check("exact: recurrence_T8.txt has order 8, and its polynomials have degree 16",
+      len(short) == 9 and all(x.degree() == 16 for x in short))
+
+
+def holds(m):
+    return sum(int(x.eval(m)) * T[m + i] for i, x in enumerate(short)) == 0
+
+
+check("exact: the recurrence of order 8 holds for n = 0 to 12", all(map(holds, range(13))))
+check(f"it also holds for the other T(n) counted directly, n <= {N_TERMS - 8}",
+      all(map(holds, range(N_TERMS - 7))))
+rest, zero = short[8].div(Poly(7 * (n_ + 6) * (n_ + 7) * (n_ + 8)**2, n_))
+check("exact: its leading coefficient has no zero at n >= 0",
+      zero.is_zero and all(c > 0 for c in rest.all_coeffs()))
+
+
+def implies_order_20(m):
+    """Do the eight basis solutions of the short recurrence, started at m, satisfy
+    the recurrence of order 20 there?"""
+    value = [[int(x.eval(m + k)) for x in short] for k in range(13)]
+    for start in range(8):
+        seq = [Fraction(i == start) for i in range(8)]
+        for v in value:
+            seq.append(-sum(c * y for c, y in zip(v, seq[-8:])) / v[8])
+        if sum(recurrence(m + 20, 20 - i) * y for i, y in enumerate(seq)) != 0:
+            return False
+    return True
+
+
+check("exact: it implies the recurrence of order 20 (213 evaluations)",
+      all(map(implies_order_20, range(4 + 13 * 16 + 1))))
+
 # --------------------------------------------------------------- the integral
 
 
